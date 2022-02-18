@@ -22,6 +22,10 @@ async def main():
     # these matches are displayed on cev.eu under "GameHub/Recent Results"
     print(matches)
 
+    matches = await Calendar.UpcomingAndRecentMatches() # get both Upcoming & Recent matches (faster than running them separately)
+    # these matches are displayed on cev.eu under "GameHub"
+    print( matches )
+
 asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 asyncio.run(main())
 
