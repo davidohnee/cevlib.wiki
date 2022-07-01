@@ -7,7 +7,7 @@ from cevlib.match import Match, MatchCache
 
 async def main():
     # get a match object by its match centre url
-    match: Match = await Match.ByUrl("https://championsleague.cev.eu/en/match-centres/cev-champions-league-volley-2022/men/clm-61-cucine-lube-civitanova-v-ok-merkur-maribor/")
+    match: Match = await Match.byUrl("https://championsleague.cev.eu/en/match-centres/cev-champions-league-volley-2022/men/clm-61-cucine-lube-civitanova-v-ok-merkur-maribor/")
 
     # print all available properties
 
@@ -49,11 +49,11 @@ duration, venue = await asyncio.gather(match.duration(), match.venue())
 Alternatively, cevlib can handle simultaneous calls to each available function:
 
 ```python
-match = await Match.ByUrl("https://www.cev.eu/match-centres/2022-european-cups/cev-volleyball-challenge-cup-2022-men/chcm-61-halkbank-ankara-v-tallinn-technical-university/")
+match = await Match.byUrl("https://www.cev.eu/match-centres/2022-european-cups/cev-volleyball-challenge-cup-2022-men/chcm-61-halkbank-ankara-v-tallinn-technical-university/")
 
 cache: MatchCache = await match.cache()
 # OR
-cache: MatchCache = await MatchCache.FromMatch(match)
+cache: MatchCache = await MatchCache.fromMatch(match)
 ```
 
 You can then retrieve all the information almost immediately:
@@ -65,7 +65,7 @@ print("topPlayers", cache.topPlayers)
 print("report", cache.report)
 print("gallery", cache.gallery) # Disclaimer: Photos featured on the CEV Photo Galleries are downloadable copyright free for media purposes only and only if CEV is credited as the source material. They are protected by copyright for all other commercial purposes. Those wishing to use CEV Photo Gallery photos for other commercial purposes should contact press@cev.eu
 print("matchCentreLink", cache.matchCentreLink)
-print("currentScore", cache.currentScore)
+print("result (current score)", cache.result)
 print("duration", cache.duration)
 print("startTime", cache.startTime)
 print("venue", cache.venue)
