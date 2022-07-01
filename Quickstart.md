@@ -21,7 +21,7 @@ async def main():
 
     await match.init()
 
-    print(await match.currentScore())
+    print(await match.result())
     print(await match.duration())
     print(await match.startTime())
     print(await match.venue())
